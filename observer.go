@@ -478,6 +478,6 @@ func (h *Hub) Close() {
 // The check creates a chain on that hook and deletes it in one transaction,
 // so nothing of it is ever visible.
 func egressSupported(ns Netns) bool {
-	const script = "table netdev pathviz_check { chain c { type filter hook egress device lo priority 0; } }\ndelete table netdev pathviz_check\n"
+	const script = "table netdev pathviz_check { chain c { type filter hook egress device lo priority 0; }; }\ndelete table netdev pathviz_check\n"
 	return nft(ns, script, "-f", "-") == nil
 }
