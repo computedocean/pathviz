@@ -202,6 +202,8 @@ func (c *Capture) onRecord(now time.Time, rec LogRecord) {
 			// On its way out the frame is complete: the header leads the payload.
 			if l2 == nil && dev.ether && len(payload) >= 14 {
 				l2, payload = payload[:14], payload[14:]
+			} else if len(l2) == 14 && len(payload) >= 14 && bytes.Equal(payload[:14], l2) {
+				payload = payload[14:] // some kernels report the header and keep it in the payload
 			}
 		} else {
 			ev.In = c.device(rec.InDev).name
